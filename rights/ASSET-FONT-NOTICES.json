@@ -1,0 +1,128 @@
+{
+  "5.3/datafiles/fonts/DejaVuSansMono.woff2": {
+    "sha256": "eb072b01f0f06ce11530a90cc11f094c60819d65ed47156540e23198ae149612",
+    "copyright": [
+      "Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.\nDejaVu changes are in public domain\n"
+    ],
+    "family": [
+      "DejaVu Sans Mono"
+    ],
+    "postscript": [
+      "DejaVuSansMono"
+    ],
+    "license": [
+      "Fonts are (c) Bitstream (see below). DejaVu changes are in public domain.\n\nBitstream Vera Fonts Copyright\n------------------------------\n\nCopyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license (\"Fonts\") and associated documentation files (the \"Font Software\"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions:\n\nThe above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces.\n\nThe Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or  or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words \"Bitstream\" or the word \"Vera\".\n\nThis License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the \"Bitstream Vera\" names.\n\nThe Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself.\n\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.\n\nExcept as contained in this notice, the names of Gnome, the Gnome Foundation, and Bitstream Inc., shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from the Gnome Foundation or Bitstream Inc., respectively. For further information, contact: fonts at gnome dot org. \n"
+    ],
+    "licenseUrl": [
+      "http://dejavu.sourceforge.net/wiki/index.php/License"
+    ]
+  },
+  "5.3/datafiles/fonts/Noto Sans CJK Regular.woff2": {
+    "sha256": "478ca302b9eba20c29615bf197aa87852694279c0668c2c68a5c95b8dcab5d4c",
+    "copyright": [
+      "© 2014-2021 Adobe (http://www.adobe.com/)."
+    ],
+    "family": [
+      "Web CJK UI SC"
+    ],
+    "postscript": [
+      "WebCJKUISC-Regular"
+    ],
+    "license": [
+      "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+    ],
+    "licenseUrl": [
+      "http://scripts.sil.org/OFL"
+    ]
+  },
+  "5.3/datafiles/fonts/Inter.woff2": {
+    "sha256": "fb865a5087637ba194b14aef6f0558214f3c4b3ec939e3c0812c66de41036a47",
+    "copyright": [
+      "Copyright 2016 The Inter Project Authors"
+    ],
+    "family": [
+      "Inter Variable"
+    ],
+    "postscript": [
+      "InterVariable"
+    ],
+    "license": [
+      "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+    ],
+    "licenseUrl": [
+      "http://scripts.sil.org/OFL"
+    ]
+  },
+  "5.3/datafiles/fonts/NotoEmoji-VariableFont_wght.woff2": {
+    "sha256": "b74c9b37e1058231466345cf62af40cda8db2ac5bfd1c44c8a16bd29f844580c",
+    "copyright": [
+      "Copyright 2013, 2022 Google Inc. All Rights Reserved."
+    ],
+    "family": [
+      "Noto Emoji"
+    ],
+    "postscript": [
+      "NotoEmoji-Regular"
+    ],
+    "license": [
+      "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+    ],
+    "licenseUrl": [
+      "http://scripts.sil.org/OFL"
+    ]
+  },
+  "5.3/datafiles/fonts/NotoSansSymbols-VariableFont_wght.woff2": {
+    "sha256": "6732ec952cbf262cb615750b3bd0aa68941adf56be8ef538e0e253e580ae2e50",
+    "copyright": [
+      "Copyright 2016 Google LLC. All Rights Reserved."
+    ],
+    "family": [
+      "Noto Sans Symbols"
+    ],
+    "postscript": [
+      "NotoSansSymbols-Regular"
+    ],
+    "license": [
+      "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+    ],
+    "licenseUrl": [
+      "http://scripts.sil.org/OFL"
+    ]
+  },
+  "5.3/datafiles/fonts/NotoSansMath-Regular.woff2": {
+    "sha256": "b37f124a9b6c7d8ec29eb7a4db08f2c3eebbc13ffb29a5f050e9a0e0fd1fe5b6",
+    "copyright": [
+      "Copyright 2018 Google LLC. All Rights Reserved."
+    ],
+    "family": [
+      "Noto Sans Math"
+    ],
+    "postscript": [
+      "NotoSansMath-Regular"
+    ],
+    "license": [
+      "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+    ],
+    "licenseUrl": [
+      "http://scripts.sil.org/OFL"
+    ]
+  },
+  "5.3/datafiles/fonts/NotoSansSymbols2-Regular.woff2": {
+    "sha256": "8b35bc100e42873ce9a5c53f5bf9ec7aa6bc131474d31b92e8f5ba14771b3d82",
+    "copyright": [
+      "Copyright 2017 Google Inc. All Rights Reserved."
+    ],
+    "family": [
+      "Noto Sans Symbols2"
+    ],
+    "postscript": [
+      "NotoSansSymbols2-Regular"
+    ],
+    "license": [
+      "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+    ],
+    "licenseUrl": [
+      "http://scripts.sil.org/OFL"
+    ]
+  }
+}

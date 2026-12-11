@@ -1,0 +1,95 @@
+#touch-controls {
+  --touch-left: max(8px, env(safe-area-inset-left, 0px));
+  --touch-right: max(8px, env(safe-area-inset-right, 0px));
+  display: none;
+  position: fixed;
+  z-index: 60;
+  left: var(--touch-left);
+  bottom: max(58px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  box-sizing: border-box;
+  max-width: calc(100% - var(--touch-left) - var(--touch-right));
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid #5c606a;
+  border-radius: 9px;
+  background: #22242b;
+  color: #f5f6f8;
+  box-shadow: 0 3px 12px #0008;
+  font: 600 14px/1.15 system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+  user-select: none;
+}
+
+html[data-touch-input] #canvas.ready ~ #touch-controls:not([hidden]) {
+  display: flex;
+}
+
+@media (pointer: coarse) {
+  #canvas.ready ~ #touch-controls:not([hidden]) {
+    display: flex;
+  }
+}
+
+@media (min-width: 900px) {
+  #touch-controls {
+    bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+#touch-controls [data-touch-modes] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+#touch-controls [data-touch-commands] {
+  display: flex;
+  gap: 4px;
+}
+
+@media (max-width: 420px) {
+  #touch-controls [data-touch-modes] {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
+
+#touch-controls button {
+  appearance: none;
+  display: inline-flex;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 0;
+  padding: 0 7px;
+  border: 1px solid #666b78;
+  border-radius: 5px;
+  background: #343741;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#touch-controls button[aria-pressed="true"] {
+  border-color: #ffc187;
+  background: #ffb974;
+  color: #231206;
+}
+
+#touch-controls button:focus-visible {
+  outline: 2px solid #b9ddff;
+  outline-offset: 1px;
+}
+
+#touch-controls [hidden],
+#touch-controls[data-collapsed]:not([data-collapsed="false"]) [data-touch-modes] {
+  display: none;
+}

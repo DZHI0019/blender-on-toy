@@ -1,0 +1,2 @@
+Dawn release v20250822.104650 at revision <https://dawn.googlesource.com/dawn/+log/cdda346c7ce9483630118c275e20ee128b736afb>.
+Built/tested with emsdk release 4.0.8.

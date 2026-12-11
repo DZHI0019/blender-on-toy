@@ -1,0 +1,55 @@
+{
+  "engine": {
+    "isolated": true,
+    "serviceWorker": "toy-isolation.js",
+    "marks": [
+      "blender:resource-download",
+      "blender:resource-preparation",
+      "blender:assets-indexed",
+      "blender:wasm-compiled",
+      "blender:engine-start",
+      "blender:runtime-initialized",
+      "blender:first-frame"
+    ]
+  },
+  "initial": {
+    "x": 2.625,
+    "file": "",
+    "marker": "toy-gpl",
+    "displayLanguage": "zh_HANS",
+    "translationEnabled": true,
+    "splashEnabled": false,
+    "fileBrowsers": []
+  },
+  "downloadName": "untitled.blend",
+  "downloadBytes": 99205,
+  "edited": {
+    "x": 3.625,
+    "file": "/tmp/websave/untitled.blend",
+    "marker": "toy-gpl",
+    "displayLanguage": "zh_HANS",
+    "translationEnabled": true,
+    "splashEnabled": false,
+    "fileBrowsers": []
+  },
+  "reopened": {
+    "x": 2.625,
+    "file": "/mnt/toy-project-1/roundtrip.blend",
+    "marker": "toy-gpl",
+    "displayLanguage": "zh_HANS",
+    "translationEnabled": true,
+    "splashEnabled": false,
+    "fileBrowsers": []
+  },
+  "mobileLayout": {
+    "viewport": 320,
+    "gap": 6
+  },
+  "candidate": {
+    "bytes": 49790380,
+    "sha256": "e1156519fc8d799049d320a6113ff03df656cef80071cd535af583d536620e99",
+    "nativeWasmSha256": "2dc49b3d065d6b72578e71b6116cd9397852d78f21a3e07818fc7fd6d37d1f33",
+    "assetsSha256": "0166cc165147cf2aa77b49b1d13b37b2a1f1d7f5ac54425136577bd3f9a267c6",
+    "environment": "Local Chromium under a cross-origin sandboxed Toy-style parent"
+  }
+}

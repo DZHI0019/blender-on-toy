@@ -1,0 +1,20 @@
+Blender On Toy is a modified browser build of Blender.
+Blender and contributors retain the copyright in Blender and upstream work.
+The independent application bootstrap, file handling, and build scripts are
+provided under GPL-3.0-or-later. See LICENSE.txt and THIRD_PARTY_NOTICES.txt.
+
+Retained specialized software and materials:
+- Firefox-wasm provider backend and provider JS, MPL-2.0, from commit
+  bc69aaa5e2c5388bcf93a43b975b490bb940f4c0. The associated file-level license
+  and original notices apply. See licenses/Firefox-wasm-MPL-2.0.txt.
+- Zstandard 1.5.6 decoder, selected BSD-3-Clause terms. The decoder is built
+  from the corresponding upstream source through Emscripten. See
+  licenses/Zstandard-BSD-3-Clause.txt.
+- Emscripten generated runtime and supported ports retain their original
+  licenses, as do Mesa/Wink, Dawn, NumPy and oneTBB.
+- Compact CJK font data includes the renamed Web CJK UI SC subset and the
+  SIL Open Font License. Blender brushes and matcaps retain their notices.
+
+The original dependency licenses are supplied in licenses/ and Blender's
+runtime data. Obtain the build's corresponding source under the applicable
+licenses alongside the published version, including its build instructions.

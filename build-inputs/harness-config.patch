@@ -1,0 +1,14 @@
+diff --git a/cmake/blender-wasm-cache.cmake b/cmake/blender-wasm-cache.cmake
+index bcb4aa0..b19d224 100644
+--- a/cmake/blender-wasm-cache.cmake
++++ b/cmake/blender-wasm-cache.cmake
+@@ -33,7 +33,8 @@ set(WITH_GHOST_SDL           OFF CACHE BOOL "")
+ set(WITH_GHOST_X11           OFF CACHE BOOL "")
+ set(WITH_GHOST_WAYLAND       OFF CACHE BOOL "")
+ set(WITH_OPENIMAGEDENOISE    OFF CACHE BOOL "")
+-set(WITH_INTERNATIONAL       OFF CACHE BOOL "")
++set(WITH_INTERNATIONAL       ON  CACHE BOOL "" FORCE)
++set(BLENDER_WEB_PRECOMPILED_LOCALES ON CACHE BOOL "Use staged locales for Blender Web" FORCE)
+ set(WITH_HARFBUZZ            OFF CACHE BOOL "")
+ set(WITH_FRIBIDI            OFF CACHE BOOL "")
+ 

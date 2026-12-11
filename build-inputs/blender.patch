@@ -1,0 +1,108 @@
+diff --git a/source/blender/blentranslation/CMakeLists.txt b/source/blender/blentranslation/CMakeLists.txt
+index 4e2577da..753649fd 100644
+--- a/source/blender/blentranslation/CMakeLists.txt
++++ b/source/blender/blentranslation/CMakeLists.txt
+@@ -60,6 +60,6 @@ endif()
+ blender_add_lib(bf_blentranslation "${SRC}" "${INC}" "${INC_SYS}" "${LIB}")
+ add_library(bf::blentranslation ALIAS bf_blentranslation)
+ 
+-if(WITH_INTERNATIONAL)
++if(WITH_INTERNATIONAL AND NOT BLENDER_WEB_PRECOMPILED_LOCALES)
+   add_subdirectory(msgfmt)
+ endif()
+diff --git a/source/blender/blentranslation/intern/messages.cc b/source/blender/blentranslation/intern/messages.cc
+index 5f53fc63..45df487d 100644
+--- a/source/blender/blentranslation/intern/messages.cc
++++ b/source/blender/blentranslation/intern/messages.cc
+@@ -416,7 +416,7 @@ struct MessageKey {
+ 
+   MessageKey(const StringRef c)
+   {
+-    const size_t pos = c.find(char(4));
++    const int64_t pos = c.find(char(4));
+     if (pos == StringRef::not_found) {
+       this->str = c;
+     }
+@@ -575,13 +575,13 @@ class MOMessages {
+ 
+   static std::string extract(StringRef meta, const std::string &key, const StringRef separators)
+   {
+-    const size_t pos = meta.find(key);
++    const int64_t pos = meta.find(key);
+     if (pos == StringRef::not_found) {
+       return "";
+     }
+     meta = meta.substr(pos + key.size());
+-    const size_t end_pos = meta.find_first_of(separators);
+-    return std::string(meta.substr(0, end_pos));
++    const int64_t end_pos = meta.find_first_of(separators);
++    return std::string(end_pos == StringRef::not_found ? meta : meta.substr(0, end_pos));
+   }
+ };
+ 
+diff --git a/source/blender/windowmanager/intern/wm_init_exit.cc b/source/blender/windowmanager/intern/wm_init_exit.cc
+index b0d1b224..19d6a603 100644
+--- a/source/blender/windowmanager/intern/wm_init_exit.cc
++++ b/source/blender/windowmanager/intern/wm_init_exit.cc
+@@ -199,6 +199,17 @@ static void sound_jack_sync_callback(Main *bmain, int mode, double time)
+   }
+ }
+ 
++static void wm_init_language()
++{
++#ifdef __EMSCRIPTEN__
++  if (G.factory_startup && std::getenv("BLENDER_WEB_AUTO_LOCALE") != nullptr) {
++    U.language = ULANGUAGE_AUTO;
++    U.transopts |= USER_TR_IFACE | USER_TR_TOOLTIPS;
++  }
++#endif
++  BLT_lang_set(nullptr);
++}
++
+ void WM_init(bContext *C, int argc, const char **argv)
+ {
+ 
+@@ -237,7 +248,7 @@ void WM_init(bContext *C, int argc, const char **argv)
+   BLT_lang_init();
+   /* Must call first before doing any `.blend` file reading,
+    * since versioning code may create new IDs. See #57066. */
+-  BLT_lang_set(nullptr);
++  wm_init_language();
+ 
+   /* Init icons & previews before reading .blend files for preview icons, which can
+    * get triggered by the depsgraph. This is also done in background mode
+@@ -288,7 +299,7 @@ void WM_init(bContext *C, int argc, const char **argv)
+   BLI_assert(G_MAIN->filepath[0] == '\0');
+ 
+   /* Call again to set from preferences. */
+-  BLT_lang_set(nullptr);
++  wm_init_language();
+ 
+   /* For file-system. Called here so can include user preference paths if needed. */
+   ED_file_init();
+diff --git a/source/creator/CMakeLists.txt b/source/creator/CMakeLists.txt
+index 36fdcb27..96ce3567 100644
+--- a/source/creator/CMakeLists.txt
++++ b/source/creator/CMakeLists.txt
+@@ -520,7 +520,20 @@ install(
+ )
+ 
+ # localization
+-if(WITH_INTERNATIONAL)
++if(WITH_INTERNATIONAL AND BLENDER_WEB_PRECOMPILED_LOCALES)
++  # A precompiled GNU MO file avoids executing the cross-compiled msgfmt tool.
++  set(_web_locale_dir "${CMAKE_SOURCE_DIR}/locale/puter-precompiled")
++  set(_web_zh_catalog "${_web_locale_dir}/zh_HANS/LC_MESSAGES/blender.mo")
++  set(_locale_target_dir "${TARGETDIR_VER}/datafiles/locale")
++  if(NOT EXISTS "${_web_locale_dir}/languages" OR NOT EXISTS "${_web_zh_catalog}")
++    message(FATAL_ERROR "Puter precompiled locale assets are missing: ${_web_locale_dir}")
++  endif()
++  install(FILES "${_web_locale_dir}/languages" DESTINATION "${_locale_target_dir}")
++  install(FILES "${_web_zh_catalog}" DESTINATION "${_locale_target_dir}/zh_HANS/LC_MESSAGES")
++  unset(_web_locale_dir)
++  unset(_web_zh_catalog)
++  unset(_locale_target_dir)
++elseif(WITH_INTERNATIONAL)
+   set(_locale_dir "${CMAKE_SOURCE_DIR}/locale")
+   set(_locale_target_dir ${TARGETDIR_VER}/datafiles/locale)
+ 

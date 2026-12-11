@@ -1,0 +1,652 @@
+{
+  "toy_package_sha256": "b3332e71a02c721a6aeee3d8968c792bc14e66db6db8dd66664bdd27431ded2f",
+  "native_build_source_artifacts": [
+    {
+      "file": "01-puter-harness.tar.zst",
+      "bytes": 10326295,
+      "sha256": "0e215ce0ad27ff0bd11a35d91b9d6be9fe8da3bf39539b1ce2945e97a825dd42",
+      "member_count": 143
+    },
+    {
+      "file": "02-blender.tar.zst",
+      "bytes": 81193271,
+      "sha256": "a1a03398b7ca129fd64d328c2a681b2c8abf091722fd16362ef8eece6913c1a4",
+      "member_count": 20247
+    },
+    {
+      "file": "03-mesa-wink.tar.zst",
+      "bytes": 120526290,
+      "sha256": "8ac0e2e458f11911015db988f89e00b9985b8f1c8272ccaa26a1958c99829660",
+      "member_count": 13066
+    },
+    {
+      "file": "04-tint-dawn.tar.zst",
+      "bytes": 172075489,
+      "sha256": "761d6dcb08fe1e1d178c58dffff6d1fac702ea45b48f56c79f87510abff08a59",
+      "member_count": 123994
+    },
+    {
+      "file": "05-shaderc.tar.zst",
+      "bytes": 8998324,
+      "sha256": "d73482c7fa41b4386512cdc5f7d6de4b9693d6e4ba7599d356872f6e21d7b7d6",
+      "member_count": 6973
+    },
+    {
+      "file": "06-wink-dawn.tar.zst",
+      "bytes": 169101083,
+      "sha256": "05dd14d81d7b8acb82d39e9187714d656e9fcd9f779cf55d7ba5a5a9df35eed9",
+      "member_count": 114724
+    },
+    {
+      "file": "07-emsdk.tar.zst",
+      "bytes": 141359,
+      "sha256": "493e09c1d3c1c7c1bbe5f514b902ffaf88d0e52183088460d2af9fd858bf181a",
+      "member_count": 138
+    },
+    {
+      "file": "08-dependency-archives.tar.zst",
+      "bytes": 176584752,
+      "sha256": "7d954e9a3ef35ccccf8fdc6e40ba47ffe81e3104839e9f69db0a030eef81ca9c",
+      "member_count": 25
+    },
+    {
+      "file": "09-browser-and-graphics-ports.tar.zst",
+      "bytes": 250081,
+      "sha256": "0541f98d075b16f10f4e2a6bd6599025bcaa683d2ca5d4ac8c44f9ea38b35d03",
+      "member_count": 23
+    }
+  ],
+  "repositories": [
+    {
+      "path": ".",
+      "commit": "e73ddff77079dc96b2a7af6e7b843a7ecfbbb11a",
+      "upstream_url": "https://github.com/HeyPuter/blender-wasm.git"
+    },
+    {
+      "path": "blender",
+      "commit": "fe16888d9e1e5eee3070535a221dd9ae2d671a77",
+      "upstream_url": "https://github.com/HeyPuter/blender"
+    },
+    {
+      "path": "deps/src/mesa-wink",
+      "commit": "4be662262bdd1afb2404ee279801067da36ad7da"
+    },
+    {
+      "path": "deps/src/dawn",
+      "commit": "31e25af254ab572c77054edec4946d2244e184dd",
+      "upstream_url": "https://dawn.googlesource.com/dawn"
+    },
+    {
+      "path": "deps/src/dawn/third_party/EGL-Registry/src",
+      "commit": "3d7796b3721d93976b6bfe536aa97bbc4bce8667"
+    },
+    {
+      "path": "deps/src/dawn/third_party/OpenGL-Registry/src",
+      "commit": "9cb90ca4902d588bef3c830fbb1da484893bd5fb"
+    },
+    {
+      "path": "deps/src/dawn/third_party/abseil-cpp",
+      "commit": "dd4432fb02583b7a5b2b4fbf2012f7053e286ce0"
+    },
+    {
+      "path": "deps/src/dawn/third_party/directx-headers/src",
+      "commit": "980971e835876dc0cde415e8f9bc646e64667bf7"
+    },
+    {
+      "path": "deps/src/dawn/third_party/directx-shader-compiler/src",
+      "commit": "c763461468246fb779fb234b08ad3b460fb93a02"
+    },
+    {
+      "path": "deps/src/dawn/third_party/glfw3/src",
+      "commit": "b00e6a8a88ad1b60c0a045e696301deb92c9a13e"
+    },
+    {
+      "path": "deps/src/dawn/third_party/glslang/src",
+      "commit": "aa8e19e05f8b30d14b894fb2d94875bb6c8be3c6"
+    },
+    {
+      "path": "deps/src/dawn/third_party/google_benchmark/src",
+      "commit": "8abf1e701fbd88c8170f48fe0558247e2e5f8e7d"
+    },
+    {
+      "path": "deps/src/dawn/third_party/googletest",
+      "commit": "4fe3307fb2d9f86d19777c7eb0e4809e9694dde7"
+    },
+    {
+      "path": "deps/src/dawn/third_party/jinja2",
+      "commit": "c3027d884967773057bf74b957e3fea87e5df4d7"
+    },
+    {
+      "path": "deps/src/dawn/third_party/libprotobuf-mutator/src",
+      "commit": "7bf98f78a30b067e22420ff699348f084f802e12"
+    },
+    {
+      "path": "deps/src/dawn/third_party/markupsafe",
+      "commit": "4256084ae14175d38a3ff7d739dca83ae49ccec6"
+    },
+    {
+      "path": "deps/src/dawn/third_party/protobuf",
+      "commit": "04bb12d7ca5e16c58b55012acb32f07c89dd4e2b"
+    },
+    {
+      "path": "deps/src/dawn/third_party/spirv-headers/src",
+      "commit": "ad9184e76a66b1001c29db9b0a3e87f646c64de0"
+    },
+    {
+      "path": "deps/src/dawn/third_party/spirv-tools/src",
+      "commit": "ff5c50339cc1e9f34f04cb440a3e5fe89db0161d"
+    },
+    {
+      "path": "deps/src/dawn/third_party/vulkan-headers/src",
+      "commit": "f6a6f7ab165cedbfa2a7d0c93fe27a2d01ce09c8"
+    },
+    {
+      "path": "deps/src/dawn/third_party/vulkan-loader/src",
+      "commit": "15a84652b94e465e9a7b25eb507193929863bc2f"
+    },
+    {
+      "path": "deps/src/dawn/third_party/vulkan-utility-libraries/src",
+      "commit": "e2f236b273bfcd9c665306fdd53451b923d659ab"
+    },
+    {
+      "path": "deps/src/dawn/third_party/webgpu-headers/src",
+      "commit": "dc16b3e531cf4f31be54236d1a3e988ba5f295a2"
+    },
+    {
+      "path": "deps/src/shaderc",
+      "commit": "caa54d9779d5605aca4e1a0c0c962a3d8f4aeb31",
+      "upstream_url": "https://github.com/google/shaderc.git"
+    },
+    {
+      "path": "deps/src/shaderc/third_party/abseil_cpp",
+      "commit": "1315c900e1ddbb08a23e06eeb9a06450052ccb5e",
+      "upstream_url": "https://github.com/abseil/abseil-cpp.git"
+    },
+    {
+      "path": "deps/src/shaderc/third_party/effcee",
+      "commit": "d74d33d93043952a99ae7cd7458baf6bc8df1da0",
+      "upstream_url": "https://github.com/google/effcee.git"
+    },
+    {
+      "path": "deps/src/shaderc/third_party/glslang",
+      "commit": "a0995c49ebcaca2c6d3b03efbabf74f3843decdb",
+      "upstream_url": "https://github.com/KhronosGroup/glslang.git"
+    },
+    {
+      "path": "deps/src/shaderc/third_party/googletest",
+      "commit": "1d17ea141d2c11b8917d2c7d029f1c4e2b9769b2",
+      "upstream_url": "https://github.com/google/googletest.git"
+    },
+    {
+      "path": "deps/src/shaderc/third_party/re2",
+      "commit": "4a8cee3dd3c3d81b6fe8b867811e193d5819df07",
+      "upstream_url": "https://github.com/google/re2.git"
+    },
+    {
+      "path": "deps/src/shaderc/third_party/spirv-headers",
+      "commit": "3f17b2af6784bfa2c5aa5dbb8e0e74a607dd8b3b",
+      "upstream_url": "https://github.com/KhronosGroup/SPIRV-Headers.git"
+    },
+    {
+      "path": "deps/src/shaderc/third_party/spirv-tools",
+      "commit": "4d2f0b40bfe290dea6c6904dafdf7fd8328ba346",
+      "upstream_url": "https://github.com/KhronosGroup/SPIRV-Tools.git"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4",
+      "commit": "cdda346c7ce9483630118c275e20ee128b736afb"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/abseil-cpp",
+      "commit": "cae4b6a3990e1431caa09c7b2ed1c76d0dfeab17"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/dxc",
+      "commit": "dbcbac93c8f33b623b26c930d969d950a00c0ed8"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/dxheaders",
+      "commit": "980971e835876dc0cde415e8f9bc646e64667bf7"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/glfw",
+      "commit": "b35641f4a3c62aa86a0b3c983d163bc0fe36026d"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/glslang/src",
+      "commit": "7899f3c1bebd55594e405e0736abf43f700c2c8b"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/google_benchmark/src",
+      "commit": "761305ec3b33abf30e08d50eb829e19a802581cc"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/googletest",
+      "commit": "309dab8d4bbfcef0ef428762c6fec7172749de0f"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/jinja2",
+      "commit": "e2d024354e11cc6b041b0cff032d73f0c7e43a07"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/khronos/EGL-Registry",
+      "commit": "7dea2ed79187cd13f76183c4b9100159b9e3e071"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/khronos/OpenGL-Registry",
+      "commit": "5bae8738b23d06968e7c3a41308568120943ae77"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/libprotobuf-mutator/src",
+      "commit": "7bf98f78a30b067e22420ff699348f084f802e12"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/markupsafe",
+      "commit": "0bad08bb207bbfc1d6f3bbc82b9242b0c50e5794"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/protobuf",
+      "commit": "1a4051088b71355d44591172c474304331aaddad"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/spirv-headers/src",
+      "commit": "2a611a970fdbc41ac2e3e328802aed9985352dca"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/spirv-tools/src",
+      "commit": "33e02568181e3312f49a3cf33df470bf96ef293a"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/vulkan-headers/src",
+      "commit": "2efaa559ff41655ece68b2e904e2bb7e7d55d265"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/vulkan-loader/src",
+      "commit": "484f3cd7dfb13f63a8b8930cb0397e9b849ab076"
+    },
+    {
+      "path": "deps/wink-cache/dawn/src-bb6d58a478f4/third_party/vulkan-utility-libraries/src",
+      "commit": "4f4c0b6c61223b703f1c753a404578d7d63932ad"
+    },
+    {
+      "path": "emsdk",
+      "commit": "b85aa74325da305b4ab4484c7c79086d3f879a2b",
+      "upstream_url": "https://github.com/emscripten-core/emsdk.git"
+    }
+  ],
+  "dependency_downloads": [
+    {
+      "file": "deps/downloads/OpenColorIO-2.5.0.tar.gz",
+      "sha256": "124e2bfa8a9071959d6ddbb64ffbf78d3f6fe3c923ae23e96a6bbadde1af55b6"
+    },
+    {
+      "file": "deps/downloads/OpenImageIO-v3.1.13.1.tar.gz",
+      "sha256": "0fc59b8e2708ded02d3793b8f3331f037ed49bfcde38158f05ac0e876ebb85b7"
+    },
+    {
+      "file": "deps/downloads/brotli-v1.0.9.tar.gz",
+      "sha256": "f9e8d81d0405ba66d181529af42a3354f838c939095ff99930da6aa9cdf6fe46"
+    },
+    {
+      "file": "deps/downloads/eigen-8a1083e9bf41b91fdea6546681f806154efdc25a.tar.gz",
+      "sha256": "0dcc6a2b6d4f55f251efea2a5fc87d0fbbea1ed2af730a21cfbb8a1c8e90df79"
+    },
+    {
+      "file": "deps/downloads/fmt-12.1.0.tar.gz",
+      "sha256": "ea7de4299689e12b6dddd392f9896f08fb0777ac7168897a244a6d6085043fea"
+    },
+    {
+      "file": "deps/downloads/freetype-2.13.3.tar.gz",
+      "sha256": "5c3a8e78f7b24c20b25b54ee575d6daa40007a5f4eea2845861c3409b3021747"
+    },
+    {
+      "file": "deps/downloads/imath-3.2.2.tar.gz",
+      "sha256": "b4275d83fb95521510e389b8d13af10298ed5bed1c8e13efd961d91b1105e462"
+    },
+    {
+      "file": "deps/downloads/libdeflate-v1.18.tar.gz",
+      "sha256": "225d982bcaf553221c76726358d2ea139bb34913180b20823c782cede060affd"
+    },
+    {
+      "file": "deps/downloads/libepoxy-1.5.10.tar.gz",
+      "sha256": "a7ced37f4102b745ac86d6a70a9da399cc139ff168ba6b8002b4d8d43c900c15"
+    },
+    {
+      "file": "deps/downloads/libexpat-R_2_7_5.tar.gz",
+      "sha256": "7e23daf05f0ab028570d709ce48d724802baa6e4fbfa4db9b7cee3b72ee2062b"
+    },
+    {
+      "file": "deps/downloads/libjpeg-turbo-2.1.3.tar.gz",
+      "sha256": "dbda0c685942aa3ea908496592491e5ec8160d2cf1ec9d5fd5470e50768e7859"
+    },
+    {
+      "file": "deps/downloads/libpng-1.6.58.tar.gz",
+      "sha256": "a9d4df463d36a6e5f9c29bd6f4967312d17e996c1854f3511f833924eb1993cf"
+    },
+    {
+      "file": "deps/downloads/minizip-ng-4.0.10.tar.gz",
+      "sha256": "c362e35ee973fa7be58cc5e38a4a6c23cc8f7e652555daf4f115a9eb2d3a6be7"
+    },
+    {
+      "file": "deps/downloads/numpy-2.3.4.tar.gz",
+      "sha256": "a7d018bfedb375a8d979ac758b120ba846a7fe764911a64465fd87b8729f4a6a"
+    },
+    {
+      "file": "deps/downloads/oneTBB-v2022.3.0.tar.gz",
+      "sha256": "01598a46c1162c27253a0de0236f520fd8ee8166e9ebb84a4243574f88e6e50a"
+    },
+    {
+      "file": "deps/downloads/openexr-3.4.10.tar.gz",
+      "sha256": "b61ae2d0fa4872c5f5fc45618f107945df37c0eba4853263091b949c513d3319"
+    },
+    {
+      "file": "deps/downloads/openjph-0.26.3.tar.gz",
+      "sha256": "29de006da7f1e8cf0cd7c3ec424cf29103e465052c00b5a5f0ccb7e1f917bb3f"
+    },
+    {
+      "file": "deps/downloads/pugixml-1.14.tar.gz",
+      "sha256": "2f10e276870c64b1db6809050a75e11a897a8d7456c4be5c6b2e35a11168a015"
+    },
+    {
+      "file": "deps/downloads/pystring-v1.1.3.tar.gz",
+      "sha256": "358a56e756e701836b69a31c75d3d9d41c34d447cf7b3775bbd5620dcd3203d9"
+    },
+    {
+      "file": "deps/downloads/robinmap-v1.3.0.tar.gz",
+      "sha256": "a8424ad3b0affd4c57ed26f0f3d8a29604f0e1f2ef2089f497f614b1c94c7236"
+    },
+    {
+      "file": "deps/downloads/tiff-4.7.1.tar.gz",
+      "sha256": "f698d94f3103da8ca7438d84e0344e453fe0ba3b7486e04c5bf7a9a3fabe9b69"
+    },
+    {
+      "file": "deps/downloads/yaml-cpp-0.8.0.tar.gz",
+      "sha256": "fbe74bbdcee21d656715688706da3c8becfd946d92cd44705cc6098bb23b3a16"
+    },
+    {
+      "file": "deps/downloads/zlib-1.3.1.tar.gz",
+      "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23"
+    },
+    {
+      "file": "deps/downloads/zstd-1.5.6.tar.gz",
+      "sha256": "8c29e06cf42aacc1eafc4077ae2ec6c6fcb96a626157e0593d5e82a34fd403c1"
+    },
+    {
+      "file": "deps/downloads/Python-3.13.13.tar.xz",
+      "sha256": "2ab91ff401783ccca64f75d10c882e957bdfd60e2bf5a72f8421793729b78a71"
+    }
+  ],
+  "selected_native_build_options": {
+    "blender": [
+      "BLENDER_WEB_PRECOMPILED_LOCALES:BOOL=ON",
+      "CMAKE_BUILD_TYPE:STRING=Release",
+      "WITH_ALEMBIC:BOOL=OFF",
+      "WITH_ASSERT_ABORT:BOOL=ON",
+      "WITH_ASSERT_RELEASE:BOOL=OFF",
+      "WITH_AUDASPACE:BOOL=OFF",
+      "WITH_BLENDER:BOOL=ON",
+      "WITH_BLENDER_THUMBNAILER:BOOL=ON",
+      "WITH_BUILDINFO:BOOL=ON",
+      "WITH_BULLET:BOOL=OFF",
+      "WITH_CLANG:BOOL=OFF",
+      "WITH_CLANG_TIDY:BOOL=OFF",
+      "WITH_CODEC_FFMPEG:BOOL=OFF",
+      "WITH_CODEC_SNDFILE:BOOL=OFF",
+      "WITH_COMPILER_ASAN:BOOL=OFF",
+      "WITH_COMPILER_ASAN_EXTERN:BOOL=OFF",
+      "WITH_COMPILER_CCACHE:BOOL=OFF",
+      "WITH_COMPILER_CODE_COVERAGE:BOOL=OFF",
+      "WITH_COMPILER_PRECOMPILED_HEADERS:BOOL=ON",
+      "WITH_COMPILER_SHORT_FILE_MACRO:BOOL=ON",
+      "WITH_COMPILER_SIMD:BOOL=ON",
+      "WITH_COMPOSITOR_CPU:BOOL=OFF",
+      "WITH_CUDA_DYNLOAD:BOOL=ON",
+      "WITH_CYCLES:BOOL=ON",
+      "WITH_CYCLES_CUDA_BINARIES:BOOL=OFF",
+      "WITH_CYCLES_CUDA_BUILD_SERIAL:BOOL=OFF",
+      "WITH_CYCLES_DEBUG:BOOL=OFF",
+      "WITH_CYCLES_DEBUG_NAN:BOOL=OFF",
+      "WITH_CYCLES_DEVICE_CUDA:BOOL=OFF",
+      "WITH_CYCLES_DEVICE_HIP:BOOL=OFF",
+      "WITH_CYCLES_DEVICE_HIPRT:BOOL=OFF",
+      "WITH_CYCLES_DEVICE_METAL:BOOL=OFF",
+      "WITH_CYCLES_DEVICE_ONEAPI:BOOL=OFF",
+      "WITH_CYCLES_DEVICE_OPTIX:BOOL=OFF",
+      "WITH_CYCLES_EMBREE:BOOL=OFF",
+      "WITH_CYCLES_HIP_BINARIES:BOOL=OFF",
+      "WITH_CYCLES_HYDRA_RENDER_DELEGATE:BOOL=OFF",
+      "WITH_CYCLES_KERNEL_ASAN:BOOL=OFF",
+      "WITH_CYCLES_LOGGING:BOOL=OFF",
+      "WITH_CYCLES_NATIVE_ONLY:BOOL=OFF",
+      "WITH_CYCLES_ONEAPI_BINARIES:BOOL=OFF",
+      "WITH_CYCLES_OSL:BOOL=OFF",
+      "WITH_CYCLES_PARALLEL_DEVICE_KERNEL_BUILD:BOOL=OFF",
+      "WITH_CYCLES_PATH_GUIDING:BOOL=OFF",
+      "WITH_CYCLES_PRECOMPUTE:BOOL=OFF",
+      "WITH_CYCLES_STANDALONE:BOOL=OFF",
+      "WITH_CYCLES_STANDALONE_GUI:BOOL=OFF",
+      "WITH_CYCLES_TEST_OSL:BOOL=OFF",
+      "WITH_DOC_MANPAGE:BOOL=OFF",
+      "WITH_DRACO:BOOL=OFF",
+      "WITH_DRAW_DEBUG:BOOL=OFF",
+      "WITH_EXPERIMENTAL_FEATURES:BOOL=ON",
+      "WITH_FFTW3:BOOL=OFF",
+      "WITH_FREESTYLE:BOOL=ON",
+      "WITH_FRIBIDI:BOOL=OFF",
+      "WITH_GHOST_DEBUG:BOOL=OFF",
+      "WITH_GHOST_SDL:BOOL=OFF",
+      "WITH_GHOST_WAYLAND:BOOL=OFF",
+      "WITH_GHOST_WEB:BOOL=ON",
+      "WITH_GHOST_X11:BOOL=OFF",
+      "WITH_GMP:BOOL=OFF",
+      "WITH_GPU_BACKEND_TESTS:BOOL=OFF",
+      "WITH_GPU_COMPOSITOR_TESTS:BOOL=OFF",
+      "WITH_GPU_DRAW_TESTS:BOOL=OFF",
+      "WITH_GPU_MESH_PAINT_TESTS:BOOL=OFF",
+      "WITH_GPU_RENDER_TESTS:BOOL=OFF",
+      "WITH_GPU_RENDER_TESTS_HEADED:BOOL=OFF",
+      "WITH_GPU_RENDER_TESTS_VULKAN:BOOL=OFF",
+      "WITH_GPU_SHADER_ASSERT:BOOL=OFF",
+      "WITH_GPU_SHADER_CPP_COMPILATION:BOOL=ON",
+      "WITH_GTESTS:BOOL=OFF",
+      "WITH_HARFBUZZ:BOOL=OFF",
+      "WITH_HARU:BOOL=OFF",
+      "WITH_HEADLESS:BOOL=OFF",
+      "WITH_HYDRA:BOOL=OFF",
+      "WITH_IK_ITASC:BOOL=ON",
+      "WITH_IK_SOLVER:BOOL=ON",
+      "WITH_IMAGE_CINEON:BOOL=ON",
+      "WITH_IMAGE_OPENJPEG:BOOL=OFF",
+      "WITH_IMAGE_WEBP:BOOL=ON",
+      "WITH_INPUT_NDOF:BOOL=OFF",
+      "WITH_INSTALL_COPYRIGHT:BOOL=OFF",
+      "WITH_INSTALL_PORTABLE:BOOL=ON",
+      "WITH_INTERNATIONAL:BOOL=ON",
+      "WITH_IO_FBX:BOOL=ON",
+      "WITH_IO_GREASE_PENCIL:BOOL=ON",
+      "WITH_IO_PLY:BOOL=ON",
+      "WITH_IO_STL:BOOL=ON",
+      "WITH_IO_WAVEFRONT_OBJ:BOOL=ON",
+      "WITH_JACK:BOOL=OFF",
+      "WITH_JACK_DYNLOAD:BOOL=OFF",
+      "WITH_LIBMV:BOOL=OFF",
+      "WITH_LIBMV_SCHUR_SPECIALIZATIONS:BOOL=ON",
+      "WITH_LIBS_PRECOMPILED:BOOL=OFF",
+      "WITH_LINKER_LLD:BOOL=ON",
+      "WITH_LINKER_MOLD:BOOL=ON",
+      "WITH_LINUX_OFFICIAL_RELEASE_TESTS:BOOL=OFF",
+      "WITH_LLVM:BOOL=OFF",
+      "WITH_MANIFOLD:BOOL=OFF",
+      "WITH_MATERIALX:BOOL=OFF",
+      "WITH_MEM_VALGRIND:BOOL=OFF",
+      "WITH_MESHOPTIMIZER:BOOL=OFF",
+      "WITH_MOD_FLUID:BOOL=OFF",
+      "WITH_MOD_OCEANSIM:BOOL=ON",
+      "WITH_MOD_REMESH:BOOL=ON",
+      "WITH_NANOVDB:BOOL=OFF",
+      "WITH_NINJA_POOL_JOBS:BOOL=ON",
+      "WITH_OPENAL:BOOL=OFF",
+      "WITH_OPENCOLORIO:BOOL=OFF",
+      "WITH_OPENGL_BACKEND:BOOL=ON",
+      "WITH_OPENIMAGEDENOISE:BOOL=OFF",
+      "WITH_OPENIMAGEIO:BOOL=ON",
+      "WITH_OPENSUBDIV:BOOL=OFF",
+      "WITH_OPENVDB:BOOL=OFF",
+      "WITH_OPENVDB_3_ABI_COMPATIBLE:BOOL=OFF",
+      "WITH_OPENVDB_BLOSC:BOOL=ON",
+      "WITH_OPTIMIZED_BUILD_TOOLS:BOOL=ON",
+      "WITH_PIPEWIRE:BOOL=ON",
+      "WITH_PIPEWIRE_DYNLOAD:BOOL=OFF",
+      "WITH_POTRACE:BOOL=OFF",
+      "WITH_PUGIXML:BOOL=ON",
+      "WITH_PULSEAUDIO:BOOL=OFF",
+      "WITH_PULSEAUDIO_DYNLOAD:BOOL=OFF",
+      "WITH_PYTHON:BOOL=ON",
+      "WITH_PYTHON_INSTALL:BOOL=OFF",
+      "WITH_PYTHON_MODULE:BOOL=OFF",
+      "WITH_PYTHON_NUMPY:BOOL=OFF",
+      "WITH_PYTHON_SAFETY:BOOL=OFF",
+      "WITH_PYTHON_SECURITY:BOOL=ON",
+      "WITH_QUADRIFLOW:BOOL=OFF",
+      "WITH_RENDERDOC:BOOL=OFF",
+      "WITH_RUBBERBAND:BOOL=ON",
+      "WITH_SDL:BOOL=OFF",
+      "WITH_SDL_AUDIO:BOOL=OFF",
+      "WITH_STATIC_LIBS:BOOL=OFF",
+      "WITH_STORM_TESTS_VULKAN:BOOL=OFF",
+      "WITH_STRICT_BUILD_OPTIONS:BOOL=OFF",
+      "WITH_STRSIZE_DEBUG:BOOL=OFF",
+      "WITH_SYSTEM_AUDASPACE:BOOL=OFF",
+      "WITH_SYSTEM_BULLET:BOOL=OFF",
+      "WITH_SYSTEM_FREETYPE:BOOL=OFF",
+      "WITH_SYSTEM_GFLAGS:BOOL=OFF",
+      "WITH_SYSTEM_GLOG:BOOL=OFF",
+      "WITH_SYSTEM_PYTHON_TESTS:BOOL=OFF",
+      "WITH_TBB:BOOL=ON",
+      "WITH_TBB_MALLOC_PROXY:BOOL=OFF",
+      "WITH_TESTS:BOOL=OFF",
+      "WITH_TESTS_BATCHED:BOOL=ON",
+      "WITH_TESTS_EXPERIMENTAL:BOOL=OFF",
+      "WITH_TESTS_SINGLE_BINARY:BOOL=ON",
+      "WITH_TRACY:BOOL=OFF",
+      "WITH_UI_TESTS:BOOL=OFF",
+      "WITH_UI_TESTS_HEADLESS:BOOL=OFF",
+      "WITH_UI_TESTS_VULKAN:BOOL=ON",
+      "WITH_UNITY_BUILD:BOOL=ON",
+      "WITH_USD:BOOL=OFF",
+      "WITH_UV_SLIM:BOOL=ON",
+      "WITH_VULKAN_BACKEND:BOOL=OFF",
+      "WITH_WEBGPU_BACKEND:BOOL=OFF",
+      "WITH_XR_OPENXR:BOOL=OFF"
+    ],
+    "dawn-tint": [
+      "CMAKE_BUILD_TYPE:STRING=Release",
+      "DAWN_ALWAYS_ASSERT:BOOL=OFF",
+      "DAWN_BUILD_BENCHMARKS:BOOL=OFF",
+      "DAWN_BUILD_FUZZERS:BOOL=OFF",
+      "DAWN_BUILD_MONOLITHIC_LIBRARY:STRING=STATIC",
+      "DAWN_BUILD_NODE_BINDINGS:BOOL=OFF",
+      "DAWN_BUILD_PROTOBUF:BOOL=ON",
+      "DAWN_BUILD_SAMPLES:BOOL=OFF",
+      "DAWN_BUILD_TESTS:BOOL=OFF",
+      "DAWN_DXC_ENABLE_ASSERTS_IN_NDEBUG:BOOL=ON",
+      "DAWN_EMIT_COVERAGE:BOOL=OFF",
+      "DAWN_ENABLE_ASAN:BOOL=OFF",
+      "DAWN_ENABLE_D3D11:BOOL=OFF",
+      "DAWN_ENABLE_D3D12:BOOL=OFF",
+      "DAWN_ENABLE_DESKTOP_GL:BOOL=OFF",
+      "DAWN_ENABLE_INSTALL:BOOL=OFF",
+      "DAWN_ENABLE_METAL:BOOL=OFF",
+      "DAWN_ENABLE_MSAN:BOOL=OFF",
+      "DAWN_ENABLE_NULL:BOOL=OFF",
+      "DAWN_ENABLE_OPENGLES:BOOL=OFF",
+      "DAWN_ENABLE_PIC:BOOL=ON",
+      "DAWN_ENABLE_RTTI:BOOL=OFF",
+      "DAWN_ENABLE_SPIRV_VALIDATION:BOOL=OFF",
+      "DAWN_ENABLE_SWIFTSHADER:BOOL=OFF",
+      "DAWN_ENABLE_TSAN:BOOL=OFF",
+      "DAWN_ENABLE_UBSAN:BOOL=OFF",
+      "DAWN_ENABLE_VULKAN:BOOL=OFF",
+      "DAWN_ENABLE_WEBGPU_ON_WEBGPU:BOOL=OFF",
+      "DAWN_FETCH_DEPENDENCIES:BOOL=OFF",
+      "DAWN_FORCE_SYSTEM_COMPONENT_LOAD:BOOL=OFF",
+      "DAWN_TARGET_MACOS:BOOL=OFF",
+      "DAWN_USE_BUILT_DXC:BOOL=OFF",
+      "DAWN_USE_GLFW:BOOL=OFF",
+      "DAWN_USE_WAYLAND:BOOL=OFF",
+      "DAWN_USE_WINDOWS_UI:BOOL=OFF",
+      "DAWN_USE_X11:BOOL=OFF",
+      "DAWN_WERROR:BOOL=OFF",
+      "DAWN_WEVERYTHING:BOOL=OFF",
+      "TINT_BUILD_AS_OTHER_OS:BOOL=OFF",
+      "TINT_BUILD_BENCHMARKS:BOOL=OFF",
+      "TINT_BUILD_CMD_TOOLS:BOOL=OFF",
+      "TINT_BUILD_FUZZERS:BOOL=OFF",
+      "TINT_BUILD_FUZZER_VULKAN_SUPPORT:BOOL=OFF",
+      "TINT_BUILD_GLSL_VALIDATOR:BOOL=OFF",
+      "TINT_BUILD_GLSL_WRITER:BOOL=OFF",
+      "TINT_BUILD_HLSL_WRITER:BOOL=OFF",
+      "TINT_BUILD_IR_BINARY:BOOL=OFF",
+      "TINT_BUILD_MESA:BOOL=OFF",
+      "TINT_BUILD_MSL_WRITER:BOOL=OFF",
+      "TINT_BUILD_NULL_WRITER:BOOL=OFF",
+      "TINT_BUILD_SPV_READER:BOOL=ON",
+      "TINT_BUILD_SPV_WRITER:BOOL=OFF",
+      "TINT_BUILD_TESTS:BOOL=OFF",
+      "TINT_BUILD_TINTD:BOOL=OFF",
+      "TINT_BUILD_WGSL_READER:BOOL=OFF",
+      "TINT_BUILD_WGSL_WRITER:BOOL=ON",
+      "TINT_CHECK_CHROMIUM_STYLE:BOOL=OFF",
+      "TINT_ENABLE_BREAK_IN_DEBUGGER:BOOL=OFF",
+      "TINT_ENABLE_INSTALL:BOOL=OFF",
+      "TINT_ENABLE_IR_DUMPING:BOOL=ON",
+      "TINT_ENABLE_IR_VALIDATION_ASSERTS:BOOL=ON",
+      "TINT_LIB_FUZZING_ENGINE_LINK_OPTIONS:STRING=",
+      "TINT_RANDOMIZE_HASHES:BOOL=OFF"
+    ],
+    "spirv-tools": [
+      "CMAKE_BUILD_TYPE:STRING=Release",
+      "SPIRV_ALLOW_TIMERS:BOOL=ON",
+      "SPIRV_BUILD_COMPRESSION:BOOL=OFF",
+      "SPIRV_BUILD_FUZZER:BOOL=OFF",
+      "SPIRV_BUILD_LIBFUZZER_TARGETS:BOOL=OFF",
+      "SPIRV_CHECK_CONTEXT:BOOL=ON",
+      "SPIRV_COLOR_TERMINAL:BOOL=ON",
+      "SPIRV_LIB_FUZZING_ENGINE_LINK_OPTIONS:STRING=",
+      "SPIRV_LOG_DEBUG:BOOL=OFF",
+      "SPIRV_SKIP_EXECUTABLES:BOOL=ON",
+      "SPIRV_TOOLS_BUILD_STATIC:BOOL=ON",
+      "SPIRV_TOOLS_INSTALL_EMACS_HELPERS:BOOL=OFF",
+      "SPIRV_USE_SANITIZER:STRING=",
+      "SPIRV_WARN_EVERYTHING:BOOL=OFF",
+      "SPIRV_WERROR:BOOL=ON"
+    ],
+    "shaderc": [
+      "CMAKE_BUILD_TYPE:STRING=Release",
+      "SHADERC_ENABLE_WERROR_COMPILE:BOOL=ON",
+      "SHADERC_ENABLE_WGSL_OUTPUT:BOOL=OFF",
+      "SHADERC_SKIP_COPYRIGHT_CHECK:BOOL=ON",
+      "SHADERC_SKIP_EXAMPLES:BOOL=ON",
+      "SHADERC_SKIP_INSTALL:BOOL=OFF",
+      "SHADERC_SKIP_TESTS:BOOL=ON",
+      "SPIRV_ALLOW_TIMERS:BOOL=ON",
+      "SPIRV_BUILD_COMPRESSION:BOOL=OFF",
+      "SPIRV_BUILD_FUZZER:BOOL=OFF",
+      "SPIRV_BUILD_LIBFUZZER_TARGETS:BOOL=OFF",
+      "SPIRV_CHECK_CONTEXT:BOOL=ON",
+      "SPIRV_COLOR_TERMINAL:BOOL=ON",
+      "SPIRV_CROSS_EXCEPTIONS_TO_ASSERTIONS:BOOL=OFF",
+      "SPIRV_HEADERS_ENABLE_INSTALL:BOOL=OFF",
+      "SPIRV_HEADERS_ENABLE_TESTS:BOOL=OFF",
+      "SPIRV_LIB_FUZZING_ENGINE_LINK_OPTIONS:STRING=",
+      "SPIRV_LOG_DEBUG:BOOL=OFF",
+      "SPIRV_SKIP_EXECUTABLES:BOOL=ON",
+      "SPIRV_SKIP_TESTS:BOOL=ON",
+      "SPIRV_TOOLS_BUILD_STATIC:BOOL=ON",
+      "SPIRV_TOOLS_INSTALL_EMACS_HELPERS:BOOL=OFF",
+      "SPIRV_USE_SANITIZER:STRING=",
+      "SPIRV_WARN_EVERYTHING:BOOL=OFF",
+      "SPIRV_WERROR:BOOL=ON"
+    ]
+  }
+}

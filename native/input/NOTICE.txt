@@ -1,0 +1,10 @@
+The provider counterpart files provider_backend.cpp and provider-fs.js are
+byte-identical to gecko.js/emsdk-patches/provider_backend.h and
+gecko.js/lib/provider-fs.js in HeyPuter/firefox-wasm commit
+bc69aaa5e2c5388bcf93a43b975b490bb940f4c0.
+
+These files are distributed under the Mozilla Public License 2.0, included in
+LICENSE-MPL-2.0.txt. As permitted by MPL 2.0 section 3.3, in this Larger Work
+the covered source is additionally distributed under GPL-3.0-or-later.
+Recipients may use the covered source under the MPL terms or the applicable
+secondary license. The upstream files are kept unmodified.

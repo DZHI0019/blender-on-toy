@@ -1,0 +1,248 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 46ae8fdf..8906d5c5 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -467,7 +467,7 @@ add_subdirectory(src/tint)
+ 
+ set(BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS_SAVED})
+ 
+-if (DAWN_ENABLE_D3D11 OR DAWN_ENABLE_D3D12 OR DAWN_ENABLE_METAL OR DAWN_ENABLE_NULL OR DAWN_ENABLE_DESKTOP_GL OR DAWN_ENABLE_OPENGLES OR DAWN_ENABLE_VULKAN OR EMSCRIPTEN)
++if (DAWN_ENABLE_D3D11 OR DAWN_ENABLE_D3D12 OR DAWN_ENABLE_METAL OR DAWN_ENABLE_NULL OR DAWN_ENABLE_DESKTOP_GL OR DAWN_ENABLE_OPENGLES OR DAWN_ENABLE_VULKAN)
+     add_subdirectory(generator)
+     # Note that we must add Emscripten directory first to ensure the correct
+     # headers will be exported upwards.
+diff --git a/src/tint/lang/spirv/reader/ast_parser/ast_parser.cc b/src/tint/lang/spirv/reader/ast_parser/ast_parser.cc
+index 44b66c46..f4275949 100644
+--- a/src/tint/lang/spirv/reader/ast_parser/ast_parser.cc
++++ b/src/tint/lang/spirv/reader/ast_parser/ast_parser.cc
+@@ -28,6 +28,7 @@
+ #include "src/tint/lang/spirv/reader/ast_parser/ast_parser.h"
+ 
+ #include <algorithm>
++#include <cstdlib>
+ #include <limits>
+ #include <string_view>
+ #include <utility>
+@@ -334,7 +335,16 @@ bool ASTParser::Parse() {
+ 
+     // Only consider modules valid for Vulkan 1.0.  On failure, the message
+     // consumer will set the error status.
+-    if (!spv_tools.Validate(spv_binary_)) {
++    //
++    // wink: the SPIR-V here is the driver's own (zink's emitter), and checking
++    // it took a third of a megabyte of SPIRV-Tools and time on every shader
++    // compile. TINT_SPIRV_VALIDATE=1 in the environment turns the check back
++    // on, for debugging the emitter.
++    static const bool validate = [] {
++        const char* v = getenv("TINT_SPIRV_VALIDATE");
++        return v && *v && *v != '0';
++    }();
++    if (validate && !spv_tools.Validate(spv_binary_)) {
+         success_ = false;
+         return false;
+     }
+@@ -348,7 +358,11 @@ bool ASTParser::Parse() {
+         optimizer.RegisterPass(spvtools::CreateSplitCombinedImageSamplerPass());
+         optimizer.RegisterPass(spvtools::CreateResolveBindingConflictsPass());
+         std::vector<uint32_t> new_binary;
+-        if (!optimizer.Run(spv_binary_.data(), spv_binary_.size(), &new_binary)) {
++        // wink: Optimizer::Run validates its input first, the same check
++        // again; it follows TINT_SPIRV_VALIDATE too.
++        spvtools::OptimizerOptions opt_options;
++        opt_options.set_run_validator(validate);
++        if (!optimizer.Run(spv_binary_.data(), spv_binary_.size(), &new_binary, opt_options)) {
+             return false;
+         }
+         spv_binary_ = std::move(new_binary);
+@@ -2701,6 +2715,11 @@ const Type* ASTParser::GetComponentTypeForFormat(core::TexelFormat format) {
+         case core::TexelFormat::kRg32Uint:
+         case core::TexelFormat::kRgba16Uint:
+         case core::TexelFormat::kRgba32Uint:
++        case core::TexelFormat::kR8Uint:
++        case core::TexelFormat::kRg8Uint:
++        case core::TexelFormat::kR16Uint:
++        case core::TexelFormat::kRg16Uint:
++        case core::TexelFormat::kRgb10A2Uint:
+             return ty_.U32();
+ 
+         case core::TexelFormat::kR32Sint:
+@@ -2708,6 +2727,10 @@ const Type* ASTParser::GetComponentTypeForFormat(core::TexelFormat format) {
+         case core::TexelFormat::kRg32Sint:
+         case core::TexelFormat::kRgba16Sint:
+         case core::TexelFormat::kRgba32Sint:
++        case core::TexelFormat::kR8Sint:
++        case core::TexelFormat::kRg8Sint:
++        case core::TexelFormat::kR16Sint:
++        case core::TexelFormat::kRg16Sint:
+             return ty_.I32();
+ 
+         case core::TexelFormat::kRgba8Unorm:
+@@ -2716,6 +2739,20 @@ const Type* ASTParser::GetComponentTypeForFormat(core::TexelFormat format) {
+         case core::TexelFormat::kRg32Float:
+         case core::TexelFormat::kRgba16Float:
+         case core::TexelFormat::kRgba32Float:
++        case core::TexelFormat::kR8Unorm:
++        case core::TexelFormat::kR8Snorm:
++        case core::TexelFormat::kRg8Unorm:
++        case core::TexelFormat::kRg8Snorm:
++        case core::TexelFormat::kR16Unorm:
++        case core::TexelFormat::kR16Snorm:
++        case core::TexelFormat::kR16Float:
++        case core::TexelFormat::kRg16Unorm:
++        case core::TexelFormat::kRg16Snorm:
++        case core::TexelFormat::kRg16Float:
++        case core::TexelFormat::kRgba16Unorm:
++        case core::TexelFormat::kRgba16Snorm:
++        case core::TexelFormat::kRgb10A2Unorm:
++        case core::TexelFormat::kRg11B10Ufloat:
+             return ty_.F32();
+         default:
+             break;
+@@ -2729,15 +2766,37 @@ unsigned ASTParser::GetChannelCountForFormat(core::TexelFormat format) {
+         case core::TexelFormat::kR32Float:
+         case core::TexelFormat::kR32Sint:
+         case core::TexelFormat::kR32Uint:
++        case core::TexelFormat::kR8Unorm:
++        case core::TexelFormat::kR8Snorm:
++        case core::TexelFormat::kR8Uint:
++        case core::TexelFormat::kR8Sint:
++        case core::TexelFormat::kR16Unorm:
++        case core::TexelFormat::kR16Snorm:
++        case core::TexelFormat::kR16Uint:
++        case core::TexelFormat::kR16Sint:
++        case core::TexelFormat::kR16Float:
+             // One channel
+             return 1;
+ 
+         case core::TexelFormat::kRg32Float:
+         case core::TexelFormat::kRg32Sint:
+         case core::TexelFormat::kRg32Uint:
++        case core::TexelFormat::kRg8Unorm:
++        case core::TexelFormat::kRg8Snorm:
++        case core::TexelFormat::kRg8Uint:
++        case core::TexelFormat::kRg8Sint:
++        case core::TexelFormat::kRg16Unorm:
++        case core::TexelFormat::kRg16Snorm:
++        case core::TexelFormat::kRg16Uint:
++        case core::TexelFormat::kRg16Sint:
++        case core::TexelFormat::kRg16Float:
+             // Two channels
+             return 2;
+ 
++        case core::TexelFormat::kRg11B10Ufloat:
++            // Three channels
++            return 3;
++
+         case core::TexelFormat::kRgba16Float:
+         case core::TexelFormat::kRgba16Sint:
+         case core::TexelFormat::kRgba16Uint:
+@@ -2748,6 +2807,10 @@ unsigned ASTParser::GetChannelCountForFormat(core::TexelFormat format) {
+         case core::TexelFormat::kRgba8Snorm:
+         case core::TexelFormat::kRgba8Uint:
+         case core::TexelFormat::kRgba8Unorm:
++        case core::TexelFormat::kRgba16Unorm:
++        case core::TexelFormat::kRgba16Snorm:
++        case core::TexelFormat::kRgb10A2Unorm:
++        case core::TexelFormat::kRgb10A2Uint:
+             // Four channels
+             return 4;
+ 
+diff --git a/src/tint/lang/spirv/reader/ast_parser/enum_converter.cc b/src/tint/lang/spirv/reader/ast_parser/enum_converter.cc
+index 5f6083ba..ebdb9c95 100644
+--- a/src/tint/lang/spirv/reader/ast_parser/enum_converter.cc
++++ b/src/tint/lang/spirv/reader/ast_parser/enum_converter.cc
+@@ -159,8 +159,49 @@ core::TexelFormat EnumConverter::ToTexelFormat(spv::ImageFormat fmt) {
+             return core::TexelFormat::kRgba8Uint;
+         case spv::ImageFormat::Rgba8i:
+             return core::TexelFormat::kRgba8Sint;
++        // texture-formats-tier1
++        case spv::ImageFormat::R8:
++            return core::TexelFormat::kR8Unorm;
++        case spv::ImageFormat::R8Snorm:
++            return core::TexelFormat::kR8Snorm;
++        case spv::ImageFormat::R8ui:
++            return core::TexelFormat::kR8Uint;
++        case spv::ImageFormat::R8i:
++            return core::TexelFormat::kR8Sint;
++        case spv::ImageFormat::Rg8:
++            return core::TexelFormat::kRg8Unorm;
++        case spv::ImageFormat::Rg8Snorm:
++            return core::TexelFormat::kRg8Snorm;
++        case spv::ImageFormat::Rg8ui:
++            return core::TexelFormat::kRg8Uint;
++        case spv::ImageFormat::Rg8i:
++            return core::TexelFormat::kRg8Sint;
+ 
+         // 16 bit channels
++        case spv::ImageFormat::R16:
++            return core::TexelFormat::kR16Unorm;
++        case spv::ImageFormat::R16Snorm:
++            return core::TexelFormat::kR16Snorm;
++        case spv::ImageFormat::R16ui:
++            return core::TexelFormat::kR16Uint;
++        case spv::ImageFormat::R16i:
++            return core::TexelFormat::kR16Sint;
++        case spv::ImageFormat::R16f:
++            return core::TexelFormat::kR16Float;
++        case spv::ImageFormat::Rg16:
++            return core::TexelFormat::kRg16Unorm;
++        case spv::ImageFormat::Rg16Snorm:
++            return core::TexelFormat::kRg16Snorm;
++        case spv::ImageFormat::Rg16ui:
++            return core::TexelFormat::kRg16Uint;
++        case spv::ImageFormat::Rg16i:
++            return core::TexelFormat::kRg16Sint;
++        case spv::ImageFormat::Rg16f:
++            return core::TexelFormat::kRg16Float;
++        case spv::ImageFormat::Rgba16:
++            return core::TexelFormat::kRgba16Unorm;
++        case spv::ImageFormat::Rgba16Snorm:
++            return core::TexelFormat::kRgba16Snorm;
+         case spv::ImageFormat::Rgba16ui:
+             return core::TexelFormat::kRgba16Uint;
+         case spv::ImageFormat::Rgba16i:
+@@ -187,6 +228,14 @@ core::TexelFormat EnumConverter::ToTexelFormat(spv::ImageFormat fmt) {
+             return core::TexelFormat::kRgba32Sint;
+         case spv::ImageFormat::Rgba32f:
+             return core::TexelFormat::kRgba32Float;
++
++        // Packed, texture-formats-tier1
++        case spv::ImageFormat::Rgb10A2:
++            return core::TexelFormat::kRgb10A2Unorm;
++        case spv::ImageFormat::Rgb10a2ui:
++            return core::TexelFormat::kRgb10A2Uint;
++        case spv::ImageFormat::R11fG11fB10f:
++            return core::TexelFormat::kRg11B10Ufloat;
+         default:
+             break;
+     }
+diff --git a/third_party/CMakeLists.txt b/third_party/CMakeLists.txt
+index b263399c..07c2cdbf 100644
+--- a/third_party/CMakeLists.txt
++++ b/third_party/CMakeLists.txt
+@@ -116,7 +116,10 @@ endif()
+ ################################################################################
+ # End of Emscripten enabled third party directories
+ ################################################################################
+-if (EMSCRIPTEN)
++# MGL: Dawn skips these third-party deps under Emscripten because its normal wasm
++# build only produces emdawnwebgpu. We build tint's SPIR-V reader for wasm, which
++# needs SPIRV-Tools/SPIRV-Headers, so don't return early when those are requested.
++if (EMSCRIPTEN AND NOT TINT_BUILD_SPV_READER AND NOT TINT_BUILD_SPV_WRITER)
+     return()
+ endif()
+ 
+diff --git a/third_party/spirv-headers/src b/third_party/spirv-headers/src
+index a8637796..2a611a97 160000
+--- a/third_party/spirv-headers/src
++++ b/third_party/spirv-headers/src
+@@ -1 +1 @@
+-Subproject commit a8637796c28386c3cf3b4e8107020fbb52c46f3f
++Subproject commit 2a611a970fdbc41ac2e3e328802aed9985352dca
+diff --git a/third_party/spirv-tools/src b/third_party/spirv-tools/src
+index 7318ab44..33e02568 160000
+--- a/third_party/spirv-tools/src
++++ b/third_party/spirv-tools/src
+@@ -1 +1 @@
+-Subproject commit 7318ab44eb5e98040abf9460e2d5bb7f719becaa
++Subproject commit 33e02568181e3312f49a3cf33df470bf96ef293a

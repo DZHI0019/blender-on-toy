@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="toy-editor-document" content="blender">
+  <meta name="theme-color" content="#fcfaf7">
+  <title>Blender On Toy</title>
+  <link rel="stylesheet" href="./toy-loading-snake.css">
+  <link rel="stylesheet" href="./touch-controls.css">
+  <link rel="stylesheet" href="./workbench.css">
+  <script type="module" src="./toy-bootstrap.js" id="toy-runtime-entry"
+    data-runtime="./launch.js" data-optimize-startup="true"></script>
+  <script defer src="./touch-controls.js"></script>
+</head>
+<body>
+  <main id="splash" aria-labelledby="splash-title">
+    <section id="splash-shell" data-phase="loading">
+      <h1 id="splash-title">Blender On Toy</h1>
+      <div id="stage-card" data-phase="loading">
+        <div class="panel-loading">
+          <p id="splash-status" role="status" aria-live="polite">正在准备 Blender</p>
+          <div class="progress-meta">
+            <progress id="engine-progress" class="progress-track" aria-label="启动进度"></progress>
+            <span id="progress-detail" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div id="toy-loading-transition" hidden aria-hidden="true">
+          <div class="toy-loading-transition-field">
+            <div class="toy-loading-cube"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <button id="retry-start" type="button" hidden>重新载入</button>
+      </div>
+    </section>
+  </main>
+  <canvas id="canvas" tabindex="0" aria-label="Blender 编辑器"></canvas>
+  <div id="file-controls" aria-label="项目文件" hidden>
+    <button id="pick-project" type="button">打开 .blend</button>
+    <button id="save-project" type="button">保存 .blend</button>
+    <a id="download-project" hidden download>下载文件</a>
+    <output id="file-status" role="status" aria-live="polite"></output>
+    <input id="project-input" type="file" accept=".blend" multiple hidden>
+  </div>
+  <dialog id="project-dialog" aria-labelledby="project-title">
+    <h2 id="project-title">打开本地项目</h2>
+    <p>选择文件后，请在 Blender 文件浏览器中打开它。</p>
+    <button id="choose-project" type="button">选择 .blend</button>
+    <form method="dialog">
+      <button type="submit">取消</button>
+    </form>
+  </dialog>
+  <div id="touch-controls" aria-label="触控工具">
+    <button type="button" data-touch-toggle aria-expanded="true" aria-controls="touch-modes">触控</button>
+    <div id="touch-modes" data-touch-modes>
+      <button type="button" data-touch-mode="select" aria-pressed="true">选择</button>
+      <button type="button" data-touch-mode="orbit" aria-pressed="false">旋转</button>
+      <button type="button" data-touch-mode="pan" aria-pressed="false">平移</button>
+      <button type="button" data-touch-mode="zoom" aria-pressed="false">缩放</button>
+      <button type="button" data-touch-mode="menu" aria-pressed="false">右键</button>
+    </div>
+    <div data-touch-commands>
+      <button type="button" data-touch-confirm>确认</button>
+      <button type="button" data-touch-cancel>取消</button>
+    </div>
+  </div>
+</body>
+</html>

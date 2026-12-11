@@ -1,0 +1,157 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+:root {
+  --workbench-bottom: max(8px, env(safe-area-inset-bottom));
+  --workbench-file-height: 52px;
+  color-scheme: light;
+  font: 16px/1.5 system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #201a16;
+  background: #fcfaf7;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; inline-size: 100%; block-size: 100%; overflow: hidden; }
+[hidden] { display: none !important; }
+
+#splash {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  background: #fcfaf7;
+  padding: clamp(16px, 6vw, 48px);
+  overflow: auto;
+}
+
+#splash.done { display: none; }
+#splash-shell { inline-size: min(100%, 460px); }
+
+#splash-title {
+  margin: 0 0 24px;
+  font-size: clamp(1.65rem, 5vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+#splash-status { margin: 0; color: #564c44; }
+
+.progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 30px;
+}
+
+.progress-track {
+  min-inline-size: 0;
+  inline-size: 100%;
+  block-size: 6px;
+  accent-color: #a65924;
+}
+
+#progress-detail { white-space: nowrap; font-size: .82rem; color: #675b51; }
+#retry-start { margin-block-start: 18px; }
+
+#canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  outline: none;
+  touch-action: none;
+  background: #292929;
+}
+
+#file-controls {
+  position: fixed;
+  z-index: 55;
+  inset-inline-start: max(8px, env(safe-area-inset-left));
+  inset-block-end: var(--workbench-bottom);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  max-inline-size: calc(100% - 16px);
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid #5c5651;
+  border-radius: 8px;
+  background: #242120;
+  color: #f8f2ed;
+  box-shadow: 0 2px 12px #0006;
+}
+
+#file-status {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: calc(100% + 7px);
+  max-inline-size: 100%;
+  padding: 4px 9px;
+  border-radius: 4px;
+  color: #fff4e8;
+  background: #242120;
+  font-size: .85rem;
+  pointer-events: none;
+}
+
+#file-status:empty { display: none; }
+
+button, #download-project {
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+#file-controls :is(button, a), #project-dialog button, #retry-start {
+  min-block-size: 40px;
+  display: inline-grid;
+  place-content: center;
+  padding: 0 10px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  background: transparent;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#download-project { color: #ffce9d; }
+#file-controls button:disabled { opacity: .45; cursor: wait; }
+:is(button, a):focus-visible { outline: 2px solid #bd6a31; outline-offset: 3px; }
+
+#project-dialog {
+  inline-size: min(420px, calc(100% - 32px));
+  padding: clamp(18px, 5vw, 28px);
+  border: 1px solid #c8bbae;
+  border-radius: 12px;
+  background: #fcfaf7;
+  color: #201a16;
+}
+
+#project-dialog::backdrop { background: #201b17b5; }
+#project-dialog h2 { margin: 0; font-size: 1.2rem; }
+#project-dialog form { display: inline; }
+
+#touch-controls {
+  bottom: calc(var(--workbench-bottom) + var(--workbench-file-height) + 6px);
+}
+
+html[data-touch-input] #file-status {
+  position: fixed;
+  inset-inline-start: max(8px, env(safe-area-inset-left));
+  inset-block: max(8px, env(safe-area-inset-top)) auto;
+}
+
+@media (pointer: coarse) {
+  #file-controls :is(button, a), #project-dialog button { min-block-size: 44px; }
+  #file-status {
+    position: fixed;
+    inset-inline-start: max(8px, env(safe-area-inset-left));
+    inset-block: max(8px, env(safe-area-inset-top)) auto;
+  }
+}

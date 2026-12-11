@@ -1,0 +1,8 @@
+/out/
+/source-stage/
+/native/relinked/
+/decoder/dist/
+/decoder/input/
+__pycache__/
+.env
+node_modules/

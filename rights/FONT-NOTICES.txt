@@ -1,0 +1,32 @@
+Font files distributed with the Blender runtime
+
+DejaVu Sans Mono (DejaVuSansMono.woff2)
+Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
+DejaVu changes are in public domain.
+Bitstream Vera Font License and Arev Fonts License. The full texts and
+the Arev copyright notice are in Blender's THIRD_PARTY_NOTICES.txt.
+
+Web CJK UI SC (Noto Sans CJK Regular.woff2)
+Based on Noto Sans CJK. Copyright 2014-2021 Adobe.
+This distribution subsets the font and changes its internal family and
+PostScript names to Web CJK UI SC and WebCJKUISC-Regular.
+
+Inter Variable (Inter.woff2)
+Copyright 2016 The Inter Project Authors.
+
+Noto Emoji (NotoEmoji-VariableFont_wght.woff2)
+Copyright 2013, 2022 Google Inc. All Rights Reserved.
+
+Noto Sans Symbols (NotoSansSymbols-VariableFont_wght.woff2)
+Copyright 2016 Google LLC. All Rights Reserved.
+
+Noto Sans Math (NotoSansMath-Regular.woff2)
+Copyright 2018 Google LLC. All Rights Reserved.
+
+Noto Sans Symbols2 (NotoSansSymbols2-Regular.woff2)
+Copyright 2017 Google Inc. All Rights Reserved.
+
+Web CJK UI SC, Inter Variable and the four Noto fonts above are licensed
+under the SIL Open Font License, Version 1.1. The full license is in
+Blender's THIRD_PARTY_NOTICES.txt and also in the asset archive at
+5.3/datafiles/fonts/OFL-Web-CJK-UI-SC.txt.
